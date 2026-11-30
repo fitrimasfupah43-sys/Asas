@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASAS Ganjil Matematika</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--bg:#EAF0EE;--surface:#F7FAF9;--ink:#16243A;--muted:#55657A;--line:#C5D2CE;--accent:#2457D6;--on-accent:#fff;--bad:#B8322A;--ok:#1E7A4F;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A22;--surface:#16252F;--ink:#E6EEF2;--muted:#8FA3B3;--line:#26394A;--accent:#7DA2FF;--on-accent:#0F1A22;--bad:#FF8A80;--ok:#6FD6A0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A22;--surface:#16252F;--ink:#E6EEF2;--muted:#8FA3B3;--line:#26394A;--accent:#7DA2FF;--on-accent:#0F1A22;--bad:#FF8A80;--ok:#6FD6A0;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:660px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px;font-weight:600}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
+.muted{color:var(--muted);font-size:15px}
+label.f{display:block;font-weight:500;margin:16px 0 4px}
+input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button,a.btn{display:inline-block;font:inherit;font-weight:600;background:var(--accent);color:var(--on-accent);border:0;border-radius:4px;padding:12px 20px;cursor:pointer;text-decoration:none}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+ul.rules{padding-left:20px;margin:12px 0}
+.hidden{display:none!important}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin-bottom:12px}
+.time{font:600 28px "IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.time.low{color:var(--bad)}
+.stat{font-size:14px;color:var(--muted);text-align:right}.stat b{color:var(--ink)}
+ol.qlist{list-style:none;margin:0;padding:0}
+.q{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.no{font:600 22px "IBM Plex Mono",monospace;color:var(--accent)}
+.q p{margin:0 0 10px;user-select:none;-webkit-user-select:none}
+.op{display:flex;gap:10px;align-items:center;padding:7px 10px;border:1.5px solid var(--line);border-radius:4px;margin:6px 0;cursor:pointer;user-select:none;-webkit-user-select:none}
+.op:has(input:checked){border-color:var(--accent);background:var(--bg)}
+.op input{width:auto;margin:0;accent-color:var(--accent)}
+.op .L{font:600 15px "IBM Plex Mono",monospace;color:var(--muted);min-width:16px}
+.mx{display:inline-grid;gap:2px 14px;border-left:2px solid currentColor;border-right:2px solid currentColor;padding:0 8px;vertical-align:middle;margin:0 4px}
+.mx i{font-style:normal;text-align:center}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.3}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}.rt{border-top:1.5px solid currentColor;padding:0 2px}
+.score{font:600 64px/1 "IBM Plex Mono",monospace;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips span{font:600 14px "IBM Plex Mono",monospace;padding:3px 8px;border-radius:3px;border:1.5px solid}
+.chips .ok{color:var(--ok)}.chips .no2{color:var(--bad)}
+textarea{width:100%;font:13px "IBM Plex Mono",monospace;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:4px;padding:8px;height:84px}
+#warn{position:fixed;inset:0;z-index:50;background:rgba(10,18,26,.85);display:flex;align-items:center;justify-content:center;padding:20px}
+#warn .sheet{max-width:420px;border-color:var(--bad)}
+@media print{#exam{display:none}}
+@media (prefers-reduced-motion:no-preference){.time.low{animation:p 1s steps(2) infinite}@keyframes p{50%{opacity:.55}}}
+</style>
+</head>
+<body>
+<main>
+<section id="intro">
+  <p class="muted" style="margin:0">SMAN 3 Pandeglang · Tahun ajaran 2026/2027</p>
+  <h1>Asesmen Sumatif Akhir Semester Ganjil: Matematika Tingkat Lanjut</h1>
+  <p class="muted">30 soal pilihan ganda, 90 menit. Urutan soal dan pilihan jawaban diacak untuk setiap siswa.</p>
+  <div class="sheet">
+    <label class="f" for="kelas">Kelas</label>
+    <select id="kelas"><option value="XI">XI</option><option value="XII">XII</option></select>
+    <label class="f" for="nama">Nama lengkap</label><input type="text" id="nama" autocomplete="off">
+    <label class="f" for="nis">NIS / nomor absen</label><input type="text" id="nis" autocomplete="off">
+    <ul class="rules muted">
+      <li>Jangan membuka tab, aplikasi, atau jendela lain selama ujian.</li>
+      <li>Pelanggaran pertama diberi peringatan. Pelanggaran kedua langsung mengumpulkan ujian.</li>
+      <li>Menyalin dan menempel dinonaktifkan.</li>
+    </ul>
+    <p id="err" class="muted" style="color:var(--bad)" role="alert"></p>
+    <button id="go">Mulai ujian</button>
+  </div>
+</section>
+
+<section id="exam" class="hidden">
+  <div class="bar">
+    <div class="time" id="time">90:00</div>
+    <div class="stat">Terjawab <b id="prog">0/30</b><br>Pelanggaran <b id="vc">0/2</b></div>
+  </div>
+  <div class="sheet"><ol class="qlist" id="qlist"></ol></div>
+  <p style="text-align:right"><button id="done">Kumpulkan jawaban</button></p>
+</section>
+
+<section id="result" class="hidden">
+  <h1>Hasil ujian</h1>
+  <div class="sheet">
+    <div class="muted" id="who"></div>
+    <div class="score" id="sc"></div>
+    <div id="meta" class="muted"></div>
+    <div class="chips" id="chips"></div>
+    <p id="status" class="muted" role="status"></p>
+    <p id="send" class="hidden"><button id="retry">Kirim ulang</button> <a class="btn" id="sendlink" href="#" target="_blank" rel="noopener" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Kirim lewat Formulir</a></p>
+    <label class="f" for="code">Kode hasil untuk guru</label>
+    <textarea id="code" readonly></textarea>
+    <p><button class="ghost" id="copy">Salin kode</button></p>
+  </div>
+</section>
+</main>
+
+<div id="warn" class="hidden" role="alertdialog" aria-modal="true">
+  <div class="sheet">
+    <h1 style="font-size:22px">Pelanggaran tercatat</h1>
+    <p id="wm"></p>
+    <button id="wok">Lanjut mengerjakan</button>
+  </div>
+</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var DUR=5400,MAXV=2;
+// Isi setelah guru membuat Google Form. url berakhir dengan /viewform ; tiap field berisi "entry.123456".
+var FORM={url:'https://docs.google.com/forms/d/e/1FAIpQLSfCYbCiOlO9aA6rv_b1atMTNSO3nGtZ5W383GloA2gYMrLGQA/viewform',kelas:'entry.1143658706',nama:'entry.1847194833',nis:'entry.229630536',skor:'entry.2058396805',benar:'entry.990898724',pel:'entry.1941223529',alasan:'entry.1045616235'};
+
+// Soal: [pertanyaan, [A,B,C,D,E], indeks kunci 0-4]. Matriks: [[a,b|c,d]]
+var BANK={XI:{
+t:'Suku banyak dan matriks',
+q:[
+['Diketahui suku banyak f(x) = 5x⁴ − 3x³ + 2x² − x + 7. Derajat suku banyak tersebut dan koefisien x³ berturut-turut adalah ...',['3 dan −3','4 dan −3','4 dan 5','5 dan −3','4 dan 3'],1],
+['Diketahui suku banyak f(x) = x³ − 2x² + 3x − 5. Nilai f(2) adalah ...',['−1','0','1','3','5'],2],
+['Diketahui f(x) = 2x² + 3x − 4 dan g(x) = x² − x + 5. Hasil dari f(x) − g(x) adalah ...',['x² + 4x − 9','3x² + 2x + 1','x² + 2x − 9','x² + 4x + 1','3x² + 4x − 9'],0],
+['Diketahui kesamaan suku banyak 2x³ + (a + 3)x² − 4x + b ≡ 2x³ − x² + (c − 2)x + 9. Nilai a + b + c adalah ...',['−1','1','3','5','7'],2],
+['Suku banyak f(x) = x³ + 2x² − 5x + 3 dibagi (x − 2). Hasil bagi dan sisanya berturut-turut adalah ...',['x² + 4x + 3 dan 3','x² + 2x + 3 dan 9','x² + 4x − 3 dan 9','x² + 4x + 3 dan 9','x² − 4x + 3 dan 9'],3],
+['Hasil bagi dan sisa pembagian suku banyak x⁴ + x³ − 4x² + 2x + 3 oleh (x² − x + 1) berturut-turut adalah ...',['x² + 2x + 3 dan −3x + 6','x² − 2x − 3 dan −3x + 6','x² + 2x − 3 dan −3x + 6','x² + 2x − 3 dan 3x − 6','x² + 3x − 3 dan 3x + 6'],2],
+['Suku banyak berderajat 6 dibagi oleh suku banyak berderajat 3. Derajat hasil bagi dan derajat maksimum sisanya berturut-turut adalah ...',['2 dan 3','3 dan 2','3 dan 3','6 dan 3','2 dan 2'],1],
+['Sisa pembagian suku banyak f(x) = x³ − 3x² + 2x + 5 oleh (x − 3) adalah ...',['5','7','9','11','13'],3],
+['Sisa pembagian suku banyak f(x) = 4x³ − 2x² + 6x − 1 oleh (2x − 1) adalah ...',['−5','2','7','15','35'],1],
+['Suku banyak f(x) = x³ + ax² − 5x + 4 jika dibagi (x + 2) bersisa 14. Nilai a adalah ...',['−2','−1','0','1','2'],4],
+['Jika (x − 1) adalah faktor dari suku banyak f(x) = x³ + px² − 5x + 2, nilai p adalah ...',['0','1','2','3','4'],2],
+['Diketahui (x − 1) adalah faktor dari f(x) = x³ − 6x² + 11x − 6. Faktor-faktor linear lainnya adalah ...',['(x + 2) dan (x + 3)','(x − 2) dan (x − 3)','(x − 2) dan (x + 3)','(x + 1) dan (x − 6)','(x + 2) dan (x − 3)'],1],
+['Akar-akar rasional dari persamaan 2x³ − 3x² − 3x + 2 = 0 adalah ...',['−1, ½, dan 2','−2, −½, dan 1','−1, −½, dan 2','−2, ½, dan 1','−½, 1, dan 2'],0],
+['Jika x₁, x₂, dan x₃ adalah akar-akar persamaan x³ − 4x² + x + 6 = 0, nilai x₁ + x₂ + x₃ dan x₁x₂x₃ berturut-turut adalah ...',['4 dan 6','−4 dan 6','−4 dan −6','1 dan −6','4 dan −6'],4],
+['Suku banyak f(x) dibagi (x − 1) bersisa 5 dan dibagi (x + 2) bersisa −1. Jika f(x) dibagi (x² + x − 2), sisanya adalah ...',['x + 4','3x + 2','2x + 1','2x + 3','4x + 1'],3],
+['Diketahui A = [[2,−1|3,4]] dan B = [[5,0|−2,1]]. Hasil dari A + B adalah ...',['[[7,1|1,5]]','[[7,−1|5,5]]','[[7,−1|1,5]]','[[−3,−1|5,3]]','[[7,−1|1,3]]'],2],
+['Diketahui A = [[6,3|−4,5]] dan B = [[2,−1|1,7]]. Hasil dari A − B adalah ...',['[[8,2|−3,12]]','[[4,2|−5,−2]]','[[4,4|−3,−2]]','[[4,4|−5,−2]]','[[−4,−4|5,2]]'],3],
+['Diketahui A = [[1,2|0,−1]] dan B = [[3,−2|1,4]]. Hasil dari 2A + 3B adalah ...',['[[5,2|1,2]]','[[10,−4|3,11]]','[[9,2|2,5]]','[[−7,10|−3,−14]]','[[11,−2|3,10]]'],4],
+['Diketahui persamaan matriks [[x + 1,2|3,y − 2]] + [[2,1|1,4]] = [[6,3|4,9]]. Nilai x + y adalah ...',['10','11','12','13','14'],0],
+['Diketahui A = [[1,2|3,4]] dan B = [[2,0|1,3]]. Hasil dari AB adalah ...',['[[4,6|10,12]]','[[2,0|3,12]]','[[2,4|10,14]]','[[3,2|4,7]]','[[4,6|6,12]]'],0],
+['Diketahui A = [[1,0,2|−1,3,1]] dan B = [[2,1|0,−1|3,4]]. Hasil dari AB adalah ...',['[[8,1|9,0]]','[[8,9|1,0]]','[[8,9|−1,0]]','[[10,9|1,0]]','[[8,9|1,2]]'],1],
+['Matriks A berordo 2 × 3 dan matriks B berordo 3 × 4. Matriks hasil perkalian AB berordo ...',['2 × 3','3 × 4','3 × 2','2 × 4','4 × 2'],3],
+['Diketahui A = [[5,−3|2,4]]. Nilai determinan matriks A adalah ...',['−26','6','14','20','26'],4],
+['Nilai determinan matriks B = [[2,1,0|1,3,2|0,1,4]] adalah ...',['8','12','16','20','24'],2],
+['Agar matriks P = [[3,x|2,4]] tidak mempunyai invers, nilai x yang memenuhi adalah ...',['2','3','4','5','6'],4],
+['Invers dari matriks A = [[3,2|4,3]] adalah ...',['[[3,−2|−4,3]]','[[3,2|4,3]]','[[−3,2|4,−3]]','[[3,4|2,3]]','[[3,−4|−2,3]]'],0],
+['Matriks A berordo 2 × 2 dengan det(A) = 4. Nilai det(A⁻¹) adalah ...',['−4','−1/4','1/16','1/4','4'],3],
+['Diketahui persamaan matriks AX = B dengan A = [[2,4|1,3]] dan B = [[8,2|5,3]]. Matriks X adalah ...',['[[11,−14|6,−7]]','[[2,1|−3,2]]','[[4,−6|2,4]]','[[−2,3|−1,−2]]','[[2,−3|1,2]]'],4],
+['Diketahui A = [[2,−1|3,4]] dan B = [[1,2|−1,3]]. Nilai det(AB) adalah ...',['16','55','6','44','66'],1],
+['Diketahui A = [[1,2|3,4]] dan B = [[0,1|−1,2]]. Hasil dari AB − BA adalah ...',['[[−5,1|−9,5]]','[[5,−1|9,−5]]','[[0,0|0,0]]','[[1,9|1,17]]','[[−5,9|−1,5]]'],0]
+]},XII:{t:'Limit dan turunan',q:[
+['Nilai lim<sub>x→3</sub> {{x² − 9|x − 3}} adalah ...',['0','3','6','9','12'],2,2],
+['Nilai lim<sub>x→−1</sub> {{x³ + 1|x + 1}} adalah ...',['−3','0','1','3','∞'],3,2],
+['Nilai lim<sub>x→2</sub> {{x² − 5x + 6|x² − 4}} adalah ...',['−{{1|4}}','0','{{1|4}}','{{1|2}}','1'],0,2],
+['Nilai lim<sub>x→4</sub> {{√{x} − 2|x − 4}} adalah ...',['0','{{1|4}}','{{1|2}}','1','2'],1,2],
+['Nilai lim<sub>x→2</sub> {{√{x + 7} − 3|x − 2}} adalah ...',['{{1|6}}','{{1|3}}','{{1|2}}','1','2'],0,2],
+['Nilai lim<sub>x→∞</sub> {{4x² − 3x + 1|2x² + 5}} adalah ...',['0','{{1|2}}','1','2','4'],3,2],
+['Nilai lim<sub>x→∞</sub> {{2x + 1|√{x² + 3}}} adalah ...',['0','1','{{3|2}}','2','∞'],3,2],
+['Garis asimtot datar kurva f(x) = {{3x − 1|x + 2}} adalah ...',['x = −2','y = 3','x = 3','y = −2','y = {{1|3}}'],1,2],
+['Nilai lim<sub>x→0</sub> {{sin 5x|tan 2x}} adalah ...',['{{1|5}}','{{2|5}}','1','2','{{5|2}}'],4,2],
+['Nilai lim<sub>x→2</sub> {{∣x − 2∣|x − 2}} adalah ...',['−1','0','1','2','Tidak ada'],4,2],
+['Diketahui f(x) = 2x + 1 untuk x < 2 dan f(x) = ax − 1 untuk x ≥ 2. Agar lim<sub>x→2</sub> f(x) ada, nilai a adalah ...',['3','4','5','6','7'],0,2],
+['Diketahui f(x) = {{x² − x − 6|x − 3}} untuk x ≠ 3 dan f(3) = 2k + 1. Agar f kontinu di x = 3, nilai k adalah ...',['−2','0','1','2','5'],3,2],
+['Laju perubahan rata-rata fungsi f(x) = x² + 3x pada interval 1 ≤ x ≤ 3 adalah ...',['4','5','7','9','14'],2,2],
+['Diketahui f(x) = 3x² − x. Nilai lim<sub>h→0</sub> {{f(2 + h) − f(2)|h}} adalah ...',['1','5','10','11','12'],3,2],
+['Jika f(x) = {{2x + 3|x − 1}}, maka f ′(2) = ...',['−5','−1','1','5','9'],0,2],
+['Persamaan garis singgung kurva y = x³ − 3x² + 2 di titik yang berabsis 1 adalah ...',['y = −3x − 3','y = 3x − 3','y = 3x + 3','y = −x + 1','y = −3x + 3'],4,2],
+['Fungsi f(x) = 2x³ − 9x² + 12x turun pada interval ...',['1 < x < 2','x < 1 atau x > 2','x < 1','x > 2','0 < x < 3'],0,2],
+['Posisi sebuah partikel dinyatakan oleh s(t) = t³ − 6t² + 9t dengan s dalam meter dan t dalam detik. Kecepatan sesaat partikel pada saat t = 2 detik adalah ... m/s.',['−3','0','2','3','9'],0,2],
+['Nilai lim<sub>x→0</sub> {{1 − cos 2x|x²}} adalah ...',['0','1','2','3','4'],2,4],
+['Nilai lim<sub>x→0</sub> {{x sin 2x|1 − cos 4x}} adalah ...',['{{1|8}}','{{1|4}}','{{1|2}}','1','2'],1,4],
+['Nilai lim<sub>x→∞</sub> (√{x² + 4x} − x) adalah ...',['0','1','2','4','∞'],2,4],
+['Nilai lim<sub>x→0</sub> {{√{1 + x} − √{1 − x}|x}} adalah ...',['0','{{1|2}}','1','2','∞'],2,4],
+['Diketahui lim<sub>x→2</sub> {{x² + ax + b|x − 2}} = 5. Nilai a + b adalah ...',['−7','−5','−1','5','7'],1,4],
+['Jika f(x) = x² sin x, maka f ′({{π|2}}) = ...',['−π','−{{π|2}}','0','{{π|2}}','π'],4,4],
+['Jika f(x) = x²e<sup>−x</sup>, maka f ′(1) = ...',['0','{{1|e}}','{{2|e}}','1','e'],1,4],
+['Nilai maksimum lokal fungsi f(x) = x³ − 12x + 5 adalah ...',['−11','−2','2','5','21'],4,4],
+['Nilai lim<sub>x→∞</sub> (√{4x² + 3x + 1} − (2x + 1)) adalah ...',['−1','−{{1|4}}','0','{{1|4}}','1'],1,8],
+['Selembar karton berbentuk persegi dengan sisi 12 cm. Pada keempat pojoknya dipotong persegi dengan sisi x cm, kemudian sisi-sisinya dilipat sehingga membentuk kotak tanpa tutup. Volume maksimum kotak tersebut adalah ... cm³.',['64','100','108','128','144'],3,8],
+['Diberikan fungsi f(x) = x³ − 6x² + 9x + 1. Perhatikan pernyataan berikut.<br>(1) f naik pada interval x < 1.<br>(2) f mempunyai nilai maksimum lokal di titik (3, 1).<br>(3) Titik (2, 3) adalah titik belok kurva.<br>(4) Nilai minimum lokal f adalah 1.<br>Pernyataan yang benar adalah ...',['(1) dan (2) saja','(1), (2), dan (3)','(1), (3), dan (4)','(2), (3), dan (4)','(1), (2), (3), dan (4)'],2,8],
+['Konsentrasi suatu obat dalam darah (mg/L) pada t jam setelah disuntikkan dimodelkan oleh C(t) = 10te<sup>−t/2</sup>, t ≥ 0. Dengan e ≈ 2,718, konsentrasi maksimum obat tersebut adalah ... mg/L.',['1,84','2,72','3,68','5,44','7,36'],4,8]
+]}};
+
+var bank,Q=[],key='',st={},tid=null,running=false,fs=false,lastV=0;
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(arr,r){for(var i=arr.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function fmt(s){
+ s=s.replace(/√\{([^{}]*)\}/g,'√<span class="rt">$1</span>');
+ s=s.replace(/\{\{(.+?)\|(.+?)\}\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+ return s.replace(/\[\[(.+?)\]\]/g,function(_,m){var rows=m.split('|').map(function(r){return r.split(',')});
+ return '<span class="mx" style="grid-template-columns:repeat('+rows[0].length+',auto)">'+rows.map(function(r){return r.map(function(x){return '<i>'+x.trim()+'</i>'}).join('')}).join('')+'</span>'})}
+function save(){try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}}
+function load(){try{var s=localStorage.getItem(key);return s?JSON.parse(s):null}catch(e){return null}}
+
+$('#go').onclick=function(){
+ var kelas=$('#kelas').value,nama=$('#nama').value.trim(),nis=$('#nis').value.trim();
+ if(!nama||!nis){$('#err').textContent='Isi nama dan NIS dulu.';return}
+ bank=BANK[kelas];
+ if(!bank){$('#err').textContent='Soal kelas '+kelas+' belum tersedia.';return}
+ var seed=hash(kelas+'|'+nama.toLowerCase()+'|'+nis.toLowerCase()),r=rng(seed);
+ key='asas-mtk:'+seed;
+ Q=shuf(range(bank.q.length),r).map(function(i){var o=shuf(range(5),r);return{i:i,o:o}});
+ var sv=load();st=sv||{s:Date.now(),v:[],a:{},done:false,res:null};st.nama=nama;st.nis=nis;st.kelas=kelas;
+ if(st.done){showResult();return}
+ save();
+ $('#intro').classList.add('hidden');$('#exam').classList.remove('hidden');
+ $('#qlist').innerHTML=Q.map(function(q,n){var b=bank.q[q.i];
+  return '<li class="q"><span class="no">'+(n+1)+'</span><div><p>'+fmt(b[0])+'</p>'+q.o.map(function(oi,k){
+   return '<label class="op"><input type="radio" name="q'+n+'" value="'+oi+'"'+(st.a[n]==oi?' checked':'')+'><span class="L">'+'ABCDE'[k]+'</span><span>'+fmt(b[1][oi])+'</span></label>'}).join('')+'</div></li>'}).join('');
+ $('#qlist').onchange=function(e){var m=/^q(\d+)$/.exec(e.target.name);if(m){st.a[m[1]]=Number(e.target.value);save();prog()}};
+ prog();running=true;$('#vc').textContent=st.v.length+'/'+MAXV;
+ try{var p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.then)p.then(function(){fs=true}).catch(function(){})}catch(e){}
+ tick();tid=setInterval(tick,500);
+};
+function prog(){$('#prog').textContent=Object.keys(st.a).length+'/'+Q.length}
+function tick(){
+ var left=DUR-Math.floor((Date.now()-st.s)/1000);
+ if(left<=0){submit('Waktu habis');return}
+ var m=Math.floor(left/60),s=left%60;
+ $('#time').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+ $('#time').classList.toggle('low',left<=300);
+}
+function violate(why){
+ if(!running||Date.now()-lastV<1500)return;lastV=Date.now();
+ st.v.push({waktu:new Date().toLocaleTimeString('id-ID'),alasan:why});save();
+ $('#vc').textContent=st.v.length+'/'+MAXV;
+ if(st.v.length>=MAXV){submit('Dikumpulkan otomatis karena pelanggaran');return}
+ $('#wm').textContent=why+'. Pelanggaran '+st.v.length+' dari '+MAXV+'. Pelanggaran berikutnya langsung mengumpulkan ujianmu.';
+ $('#warn').classList.remove('hidden');
+}
+$('#wok').onclick=function(){$('#warn').classList.add('hidden');lastV=Date.now();
+ if(fs&&!document.fullscreenElement){try{document.documentElement.requestFullscreen().catch(function(){})}catch(e){}}};
+document.addEventListener('visibilitychange',function(){if(document.hidden)violate('Kamu pindah tab atau aplikasi')});
+window.addEventListener('blur',function(){violate('Jendela ujian kehilangan fokus')});
+document.addEventListener('fullscreenchange',function(){if(fs&&!document.fullscreenElement)violate('Kamu keluar dari layar penuh')});
+['copy','cut','paste','contextmenu','dragstart'].forEach(function(e){document.addEventListener(e,function(ev){if(running)ev.preventDefault()})});
+document.addEventListener('keydown',function(ev){if(running&&(ev.ctrlKey||ev.metaKey||ev.key==='F12')&&('cvxupst'.indexOf(ev.key.toLowerCase())>-1||ev.key==='F12'))ev.preventDefault()});
+
+$('#done').onclick=function(){
+ var blank=Q.length-Object.keys(st.a).length;
+ if(blank&&!confirm(blank+' soal belum dijawab. Kumpulkan sekarang?'))return;
+ submit('Dikumpulkan siswa');
+};
+var SALT='asas-sman3-pdg-2026';
+function calc(){
+ var ok=[],tot=0,got=0,c=0,J=[];for(var i=0;i<bank.q.length;i++)J.push('-');
+ Q.forEach(function(q,k){var b=bank.q[q.i],w=b[3]||1,a=st.a[k],good=a!==undefined&&a===b[2];ok.push(good);tot+=w;if(good){got+=w;c++}if(a!==undefined)J[q.i]='ABCDE'[a]});
+ return{ok:ok,benar:c,n:Q.length,skor:Math.round(got/tot*1000)/10,J:J.join('')};
+}
+function sig(r){var p=[r.kelas,r.nama,r.nis,r.skor,r.benar,r.pel,r.J].join('|');return hash(SALT+p).toString(16)+hash(p+SALT.split('').reverse().join('')).toString(16)}
+function submit(why){
+ if(!running)return;running=false;clearInterval(tid);$('#warn').classList.add('hidden');
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ st.done=true;st.why=why;st.dur=Math.min(DUR,Math.floor((Date.now()-st.s)/1000));save();showResult();
+}
+function showResult(){
+ ['#intro','#exam'].forEach(function(s){$(s).classList.add('hidden')});$('#result').classList.remove('hidden');
+ var c=calc(),why=st.why||'Dikumpulkan siswa',dur=st.dur||0;
+ var r={nama:st.nama,nis:st.nis,kelas:st.kelas,benar:c.benar,skor:c.skor,pel:st.v.length,J:c.J};
+ r.alasan=why+' | J:'+c.J+' | V:'+sig(r);
+ $('#who').textContent=r.nama+' · Kelas '+r.kelas+' · NIS '+r.nis;
+ $('#sc').textContent=String(r.skor).replace('.',',');
+ $('#meta').textContent=r.benar+' dari '+c.n+' benar. '+why+'. Waktu '+Math.floor(dur/60)+' menit '+(dur%60)+' detik. Pelanggaran: '+r.pel+'.';
+ $('#chips').innerHTML=c.ok.map(function(g,i){return '<span class="'+(g?'ok':'no2')+'">'+(i+1)+(g?' ✓':' ✗')+'</span>'}).join('');
+ $('#code').value=btoa(unescape(encodeURIComponent(JSON.stringify({kelas:r.kelas,nama:r.nama,nis:r.nis,skor:r.skor,benar:r.benar,pelanggaran:st.v,alasan:r.alasan}))));
+ var fields=[['kelas',r.kelas],['nama',r.nama],['nis',r.nis],['skor',r.skor],['benar',r.benar],['pel',r.pel],['alasan',r.alasan]];
+ lastFields=fields;
+ if(FORM.url){var q=fields.filter(function(x){return FORM[x[0]]}).map(function(x){return encodeURIComponent(FORM[x[0]])+'='+encodeURIComponent(x[1])}).join('&');
+  $('#sendlink').href=FORM.url+(FORM.url.indexOf('?')>-1?'&':'?')+'usp=pp_url&'+q}
+ autoSend(fields);
+}
+var lastFields=null;
+function autoSend(fields){
+ if(!FORM.url){$('#status').textContent='Salin kode hasil di bawah dan kirim ke guru.';return}
+ if(st.sent){$('#status').textContent='Nilai sudah terkirim ke guru ✓';return}
+ $('#status').textContent='Mengirim nilai ke guru…';$('#send').classList.add('hidden');
+ var b=new URLSearchParams();fields.forEach(function(x){if(FORM[x[0]])b.append(FORM[x[0]],x[1])});b.append('fvv','1');b.append('pageHistory','0');
+ fetch(FORM.url.replace(/\/viewform.*$/,'/formResponse'),{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString()})
+ .then(function(){st.sent=true;save();$('#status').textContent='Nilai terkirim ke guru ✓'})
+ .catch(function(){$('#status').textContent='Nilai belum terkirim. Periksa internet, lalu tekan Kirim ulang.';$('#send').classList.remove('hidden')});
+}
+$('#retry').onclick=function(){if(lastFields)autoSend(lastFields)};
+window.addEventListener('online',function(){if(st.done&&!st.sent&&lastFields)autoSend(lastFields)});
+$('#copy').onclick=function(){var t=$('#code');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}this.textContent='Tersalin'};
+</script>
+</body>
+</html>
